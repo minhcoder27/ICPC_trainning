@@ -1,4 +1,3 @@
-
 #include<bits/stdc++.h>
 #define ll long long
 #define pii pair<int,int>
@@ -6,17 +5,18 @@
 #define fi first
 #define se second
 #define endl '\n'
-#define getbit(x,y) ((x) & (1ll<<(y)));
-#define turnon(x,y) ((x) | (1ll<<(y)));
-#define turnoff(x,y) ((x) ^ (1ll<<(y)));
+#define getbit(x,y) (((x) & (1ll<<(y))) !=0)
+#define turnon(x,y) ((x) | (1ll<<(y)))
+#define turnoff(x,y) ((x) ^ (1ll<<(y)))
 
 using namespace std;
-const int N =2e5;
-const int base = 311;
+const int N =6010;
+const int base = 30000;
 const int bsize = 320;
-const int MOD = 1e9+7;
+const int MOD =  998244353;
 const int MOD2 = 1e9+9;
 const int MOD3 = 998244353;
+const ll INF = 1e18;
 
 bool maximize(ll &x, const ll &y){
     if (x<=y){
@@ -44,37 +44,18 @@ void sub(int &x, const int &y){
     if (x>=MOD) x-=MOD;
 }
 
-int n;
-vector<pii> res;
-void dp(int n, int fr, int to){
-    if (n==0) return;
-
-    for (int i=1;i<=3;i++){
-        if (i != fr && i != to){
-            dp(n-1,fr,i);
-            res.push_back({fr,to});
-            dp(n-1,i,to);
-        }
-    }
-
-}
 void solve(){
-    cin>> n;
-
-    dp(n,1,3);
-
-    cout << res.size()<<endl;
-    for (pii p: res){
-        cout << p.fi<<" "<<p.se<<endl;
-    }
-
+    
 }
 
 signed main(){
     ios_base::sync_with_stdio(0);
     cin.tie(0); cout.tie(0);
-
-    int T = 1; 
+    #ifndef ONLINE_JUDGE
+    freopen("minh.inp","r",stdin);
+    freopen("minh.out","w",stdout);
+    #endif
+    int T = 1;
     // cin>> T;
     while(T--){
         solve();

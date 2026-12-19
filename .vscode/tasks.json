@@ -2,13 +2,11 @@
     "tasks": [
         {
             "type": "cppbuild",
-            "label": "C/C++: clang++ build active file",
-            "command": "/usr/bin/clang++",
+            "label": "C/C++: g++-16 build active file",
+            "command": "/opt/homebrew/bin/g++-16",
             "args": [
-                "-fcolor-diagnostics",
-                "-fansi-escape-codes",
+                "-fdiagnostics-color=always",
                 "-std=gnu++20",
-                "-I/Users/tanminh/.local/include",
                 "-Wl,-stack_size,0x20000000",
                 "-g",
                 "${file}",
